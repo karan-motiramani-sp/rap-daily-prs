@@ -1,0 +1,21 @@
+---
+description: When user asks for RAP daily PRs or RAP open PRs, run the RAP PR workflow and list all open PRs
+alwaysApply: false
+---
+
+# RAP Daily Open PRs
+
+When the user asks for **RAP daily PRs**, **RAP open PRs**, **daily RAP review**, **list RAP PRs**, or similar:
+
+1. **Generate the full list of open RAP (ISCRP) PRs:**
+   - Run: `gh search prs "ISCRP is:open" --limit 100 --json number,title,url,repository,updatedAt`
+   - If gh is not authenticated, tell the user to run `gh auth login` first.
+
+2. **Format the response:**
+   - Group PRs by repository (e.g. sailpoint-core/wps, sailpoint-core/mantis-platform).
+   - For each repo, show a markdown table: **#** | **Title** (link) | **Updated**.
+   - Include a short header: "RAP = Refresh and Provisioning (Jira project: ISCRP). Total: N open PRs."
+
+3. **Optional:** If the user has Atlassian MCP and wants Jira context, you can also call `searchJiraIssuesUsingJql` with `project = ISCRP AND status NOT IN (Done, Closed)` and mention how many open ISCRP issues exist (no need to list every ticket unless asked).
+
+4. **Suggest:** "You can run `./scripts/rap-daily-prs.sh` from the rap-daily-prs project to write this list to `RAP-daily-open-PRs.md` for your morning review."
